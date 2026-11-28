@@ -1,11 +1,6 @@
 <div id="applications-tab"></div>
 
-<div id="lister" style="font-size: large; float: right;">
-    <a href="/show/listing/applications/applications" title="List">
-        <i class="btn btn-default tab-btn fa fa-list-alt"></i>
-    </a>
-</div>
-<h2><i class="fab fa-app-store"></i> <span data-i18n="applications.applications"></span></h2>
+<h2><span data-i18n="applications.applications"></span></h2>
 <div id="applications-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 
 
