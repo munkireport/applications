@@ -12,5 +12,8 @@
     "no_32_bit": "No 32-bit Applications",
     "32_bit_apps": "32-bit Applications",
     "bundle_version": "Bundle Version",
-    "bundle_id": "Bundle ID"
+    "bundle_id": "Bundle ID",
+    "tooltips": {
+        "32_bit_apps": "32-bit applications: app name and client count."
+    }
 }
