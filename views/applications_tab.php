@@ -1,5 +1,6 @@
 <div id="applications-tab"></div>
-<h2 data-i18n="applications.applications"></h2>
+
+<h2><span data-i18n="applications.applications"></span></h2>
 <div id="applications-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 
 
@@ -48,6 +49,7 @@
 
                 $('#applications-history-table').DataTable({
                     data: data,
+                    deferRender: true,
                     order: [[0,'asc']],
                     autoWidth: false,
                     columnDefs: [{
@@ -68,6 +70,12 @@
                         { data: 'info' }
                     ],
                     createdRow: function( nRow, aData, iDataIndex ) {
+                        // Local app icons (custom.js). Keep data plain text for search/sort.
+                        if (typeof mr.appIcon === 'function' && mr.appIconsEnabled()) {
+                            var appName = aData.name || $('td:eq(0)', nRow).text();
+                            $('td:eq(0)', nRow).empty().append(mr.appIcon(appName, appName));
+                        }
+
                         // Localize Obtained From
                         var obtained_from=$('td:eq(5)', nRow).html();
                         obtained_from = obtained_from == 'unknown' ? i18n.t('unknown') :

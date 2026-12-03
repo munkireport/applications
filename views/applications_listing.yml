@@ -1,0 +1,23 @@
+i18n_title: applications.applications
+js_link: module/applications/js/applications
+# Match PHP listing exactly (bare "name")
+not_null_column: name
+table:
+  - column: machine.computer_name
+    i18n_header: listing.computername
+    formatter: clientDetail
+    tab_link: applications-tab
+  - column: reportdata.serial_number
+    i18n_header: serial
+  - {i18n_header: username, column: reportdata.long_username}
+  - {i18n_header: name, column: applications.name, filter: applicationsColumnSearchFilter, formatter: applicationsAppIcon}
+  - {i18n_header: version, column: applications.version}
+  - {i18n_header: applications.bundle_version, column: applications.bundle_version}
+  - {i18n_header: applications.bundle_id, column: applications.bundle_id}
+  - {i18n_header: applications.signed_by, column: applications.signed_by}
+  - {i18n_header: applications.obtained_from, column: applications.obtained_from, formatter: formatApplicationsObtainedFrom}
+  - {i18n_header: applications.last_modified, column: applications.last_modified, formatter: formatApplicationsLastModified}
+  - {i18n_header: applications.has64bit, column: applications.has64bit}
+  - {i18n_header: applications.runtime_environment, column: applications.runtime_environment, formatter: formatApplicationsRuntimeEnvironment}
+  - {i18n_header: path, column: applications.path}
+  - {i18n_header: info, column: applications.info}

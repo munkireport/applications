@@ -49,16 +49,17 @@ class Applications_controller extends Module_controller
      **/
     public function get_data($serial_number = '')
     {
-        // Remove non-serial number characters
-        $serial_number = preg_replace("/[^A-Za-z0-9_\-]/", '', $serial_number);
+// Remove non-serial number characters
+        $serial_number = preg_replace('/[^A-Za-z0-9_\-]/', '', $serial_number);
 
+        // Same columns as the tab; machine-group filter kept for ACL.
         $sql = "SELECT name, path, last_modified, obtained_from, runtime_environment, version, bundle_version, bundle_id, info, signed_by, has64bit
                         FROM applications
-                        LEFT JOIN reportdata USING (serial_number)
+                        INNER JOIN reportdata USING (serial_number)
                         ".get_machine_group_filter()."
-                        AND serial_number = '$serial_number'";
+                        AND serial_number = ?";
 
         $queryobj = new Applications_model();
-        jsonView($queryobj->query($sql));
+        jsonView($queryobj->query($sql, [$serial_number]));
     }
 } // End class Applications_controller
