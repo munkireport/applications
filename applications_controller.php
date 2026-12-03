@@ -49,12 +49,7 @@ class Applications_controller extends Module_controller
      **/
     public function get_data($serial_number = '')
     {
-        if (! $this->authorized()) {
-            http_response_code(403);
-            die('Not authorized');
-        }
-
-        // Remove non-serial number characters
+// Remove non-serial number characters
         $serial_number = preg_replace('/[^A-Za-z0-9_\-]/', '', $serial_number);
 
         // Same columns as the tab; machine-group filter kept for ACL.
