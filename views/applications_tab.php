@@ -1,6 +1,5 @@
 <div id="applications-tab"></div>
-
-<h2><span data-i18n="applications.applications"></span></h2>
+<h2 data-i18n="applications.applications"></h2>
 <div id="applications-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 
 

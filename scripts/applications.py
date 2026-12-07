@@ -1,7 +1,6 @@
 #!/usr/local/munkireport/munkireport-python3
 # Applications for munkireport
 # By Tuxudo
-# Version: 1.1 - Stable cache row order for hash check (no fields dropped)
 
 import subprocess
 import os

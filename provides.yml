@@ -1,0 +1,13 @@
+icon: fa-app-store
+client_tabs:
+    applications-tab:
+        view: applications_tab
+        i18n: applications.applications
+        badge: applications-cnt
+widgets:
+    32_bit_apps:
+        view: applications_32_bit_apps_widget
+listings:
+    applications:
+        view: applications_listing
+        i18n: applications.applications

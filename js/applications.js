@@ -22,13 +22,13 @@ var applicationsColumnSearchFilter = function(colNumber, d){
 
 var formatApplicationsObtainedFrom = function(colNumber, row){
     var col = $('td:eq('+colNumber+')', row),
-        obtained_from = col.html();
+        obtained_from = col.text();
     obtained_from = obtained_from == 'unknown' ? i18n.t('unknown') :
     obtained_from = obtained_from == 'mac_app_store' ? i18n.t('applications.mac_app_store') :
     obtained_from = obtained_from == 'apple' ? "Apple" :
     obtained_from = obtained_from == 'safari' ? "Web Clip" :
     (obtained_from === 'identified_developer' ? i18n.t('applications.identified_developer') : obtained_from);
-    col.html(obtained_from);
+    col.text(obtained_from);
 }
 
 // Match PHP: absolute llll display, fromNow as title
@@ -43,8 +43,8 @@ var formatApplicationsLastModified = function(colNumber, row){
 
 // Attached to runtime_environment column; also formats has64bit first (same order as PHP createdRow)
 var formatApplicationsRuntimeEnvironment = function(colNumber, row){
-    var colbit = $('td:eq('+(colNumber-1)+')', row).html();
-    var colvar = $('td:eq('+colNumber+')', row).html();
+    var colbit = $('td:eq('+(colNumber-1)+')', row).text();
+    var colvar = $('td:eq('+colNumber+')', row).text();
     colvar = colvar == 'arch_x86' && colbit == '1' ? 'Intel 64-bit' :
     colvar = colvar == 'arch_x86' && colbit == '0' ? 'Intel 32-bit' :
     colvar = colvar == 'arch_i64' ? 'Intel 64-bit' :
@@ -56,9 +56,10 @@ var formatApplicationsRuntimeEnvironment = function(colNumber, row){
     colvar = colvar == 'arch_arm' ? 'Apple Silicon' :
     colvar = colvar == 'arch_web' ? 'Web App' :
     (colvar == 'arch_arm' ? 'Apple Silicon' : colvar);
-    $('td:eq('+colNumber+')', row).html(colvar);
+    $('td:eq('+colNumber+')', row).text(colvar);
 
+    // has64bit is the previous column and has no YAML formatter of its own
     colvar = colbit == '1' ? i18n.t('yes') :
     (colbit == '0' ? i18n.t('no') : '');
-    $('td:eq('+(colNumber-1)+')', row).html(colvar);
+    $('td:eq('+(colNumber-1)+')', row).text(colvar);
 }
