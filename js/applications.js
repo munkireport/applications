@@ -1,13 +1,3 @@
-// Local app icons (custom.js). No-op if helper missing or APP_ICONS_PATH unset/missing.
-var applicationsAppIcon = function(colNumber, row){
-    if (typeof mr.appIcon !== 'function' || !mr.appIconsEnabled()) {
-        return;
-    }
-    var col = $('td:eq('+colNumber+')', row),
-        appName = col.text();
-    col.empty().append(mr.appIcon(appName, appName));
-}
-
 // Preserve PHP listing: typing an applications column name sets that column to > 0
 var applicationsColumnSearchFilter = function(colNumber, d){
     if (!d.search.value) {

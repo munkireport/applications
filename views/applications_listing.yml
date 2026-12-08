@@ -10,7 +10,7 @@ table:
   - column: reportdata.serial_number
     i18n_header: serial
   - {i18n_header: username, column: reportdata.long_username}
-  - {i18n_header: name, column: applications.name, filter: applicationsColumnSearchFilter, formatter: applicationsAppIcon}
+  - {i18n_header: name, column: applications.name, filter: applicationsColumnSearchFilter}
   - {i18n_header: version, column: applications.version}
   - {i18n_header: applications.bundle_version, column: applications.bundle_version}
   - {i18n_header: applications.bundle_id, column: applications.bundle_id}

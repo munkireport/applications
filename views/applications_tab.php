@@ -69,12 +69,6 @@
                         { data: 'info' }
                     ],
                     createdRow: function( nRow, aData, iDataIndex ) {
-                        // Local app icons (custom.js). Keep data plain text for search/sort.
-                        if (typeof mr.appIcon === 'function' && mr.appIconsEnabled()) {
-                            var appName = aData.name || $('td:eq(0)', nRow).text();
-                            $('td:eq(0)', nRow).empty().append(mr.appIcon(appName, appName));
-                        }
-
                         // Localize Obtained From
                         var obtained_from=$('td:eq(5)', nRow).html();
                         obtained_from = obtained_from == 'unknown' ? i18n.t('unknown') :
