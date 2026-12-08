@@ -1,4 +1,3 @@
-icon: fa-app-store
 client_tabs:
     applications-tab:
         view: applications_tab
