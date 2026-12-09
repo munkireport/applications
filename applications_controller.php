@@ -55,7 +55,7 @@ class Applications_controller extends Module_controller
         // Same columns as the tab; machine-group filter kept for ACL.
         $sql = "SELECT name, path, last_modified, obtained_from, runtime_environment, version, bundle_version, bundle_id, info, signed_by, has64bit
                         FROM applications
-                        INNER JOIN reportdata USING (serial_number)
+                        LEFT JOIN reportdata USING (serial_number)
                         ".get_machine_group_filter()."
                         AND serial_number = ?";
 
