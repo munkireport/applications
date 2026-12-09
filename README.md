@@ -3,31 +3,30 @@ Applications Module
 
 Shows information about applications on the client.
 
-Data can be viewed under the Applications tab on the client details page or using the Applications listing view 
+Data can be viewed under the Applications tab on the client details page or using the Applications listing view.
 
 Configuration
 -------------
 
-The inventory module has two settings that can be managed by adding them to the server environment variables or the `.env` file.
+The applications module has one setting that can be managed by adding it to the server environment variables or the `.env` file.
 
+#### APPSBUNDLEPATH_IGNORELIST
 
-#### APPS\_BUNDLEPATH_IGNORELIST
+List of bundle paths to ignore when processing applications. The list is processed using regex. Examples:
 
-List of bundle-paths to be ignored when processing inventory. The list is processed using regex, examples:
-
-Skip all apps in /System/Library/:
+Skip all apps in `/System/Library/`:
+```bash
+APPSBUNDLEPATH_IGNORELIST='/System/Library/.*'
 ```
-APPS_BUNDLEPATH_IGNORELIST='/System/Library/.*'
-```
 
-Skip all apps that are contained in an app bundle (Please note that backslashes need to be escaped):
-```
-APPS_BUNDLEPATH_IGNORELIST='.*\\.app\\/.*\\.app'
+Skip all apps that are contained in an app bundle (backslashes need to be escaped):
+```bash
+APPSBUNDLEPATH_IGNORELIST='.*\\.app\\/.*\\.app'
 ```
 
 Defaults:
-```
-APPS_BUNDLEPATH_IGNORELIST='/System/Library/.*, '/System/Applications/.*', .*/Library/AutoPkg.*, /.DocumentRevisions-V100/.*, /Library/Application Support/Adobe/Uninstall/.*, .*/Library/Application Support/Google/Chrome/Default/Web Applications/.*', '.*/Library/Application Support/Firefox/Profiles/.*.default/storage/default/.*'
+```bash
+APPSBUNDLEPATH_IGNORELIST='/System/Library/.*, /System/Applications/.*, .*/Library/AutoPkg.*, /.DocumentRevisions-V100/.*, /Library/Application Support/Adobe/Uninstall/.*, .*/Library/Application Support/Google/Chrome/Default/Web Applications/.*, .*/Library/Application Support/Firefox/Profiles/.*.default/storage/default/.*'
 ```
 
 Table Schema
