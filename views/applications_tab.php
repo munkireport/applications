@@ -48,6 +48,7 @@
 
                 $('#applications-history-table').DataTable({
                     data: data,
+                    deferRender: true,
                     order: [[0,'asc']],
                     autoWidth: false,
                     columnDefs: [{

@@ -7,6 +7,23 @@ import os
 import plistlib
 import sys
 
+def canonical_record(row):
+    """Preserve every key/value; emit keys in sorted order for stable XML."""
+    return {k: row[k] for k in sorted(row.keys())}
+
+def stable_sort_applications(apps):
+    """Same records, deterministic order. system_profiler list order is unstable."""
+    return sorted(
+        (canonical_record(app) for app in apps),
+        key=lambda app: (
+            app.get('path') or '',
+            app.get('name') or '',
+            app.get('bundle_id') or '',
+            app.get('version') or '',
+        ),
+    )
+
+
 def get_app_bundle_version(app_path):
     '''Return the CFBundleVersion of the app based on its path'''
 
@@ -36,10 +53,8 @@ def get_applications_info():
     (output, unused_error) = proc.communicate()
 
     try:
-        try:
-            plist = plistlib.readPlistFromString(output)
-        except AttributeError as e:
-            plist = plistlib.loads(output)
+        # tested with python 3.12.1
+        plist = plistlib.loads(output)
         # system_profiler xml is an array
         sp_dict = plist[0]
         items = sp_dict['_items']
@@ -103,16 +118,14 @@ def main():
     # Get results
     result = dict()
     info = get_applications_info()
-    result = flatten_applications_info(info)
+    result = stable_sort_applications(flatten_applications_info(info))
 
     # Write applications results to cache
+    # tested with python 3.12.1
     cachedir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
     output_plist = os.path.join(cachedir, 'applications.plist')
-    try:
-        plistlib.writePlist(result, output_plist)
-    except:
-        with open(output_plist, 'wb') as fp:
-            plistlib.dump(result, fp, fmt=plistlib.FMT_XML)
+    with open(output_plist, 'wb') as fp:
+        plistlib.dump(result, fp, fmt=plistlib.FMT_XML)
     #print plistlib.writePlistToString(result)
 
 
